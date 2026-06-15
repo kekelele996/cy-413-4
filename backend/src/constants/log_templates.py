@@ -23,5 +23,11 @@ LOG_TEMPLATES = {
     "ERROR_WRAPPED": "Error[code={code}] entity={entity} message={message}",
     "AUDIT_WRITE": "Audit[method={method}] path={path} actor={actor}",
     "HEALTH_CHECK": "Health[service=MindGarden] checked",
+    "RESOURCE_LIST": "Resource[type={type}] list requested",
+    "RESOURCE_DETAIL": "Resource[id={resource_id}] detail read",
+    "RESOURCE_RECOMMEND": "Resource[user_id={user_id}] recommended with {count} items",
+    "RESOURCE_CREATE": "Resource[title={title}] create type={type}",
+    "RESOURCE_UPDATE": "Resource[id={resource_id}] update title={title}",
+    "RESOURCE_DELETE": "Resource[id={resource_id}] delete requested",
 }
 

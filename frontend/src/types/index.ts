@@ -1,5 +1,6 @@
 import type { AssessmentCategory } from '../constants/assessment';
 import type { MoodTag } from '../constants/mood';
+import type { ResourceType } from '../constants/resource';
 
 export interface User {
   id: number;
@@ -92,5 +93,32 @@ export interface ProfileReport {
   mood_count: number;
   assessment_count: number;
   journal_count: number;
+}
+
+export interface Resource {
+  id: number;
+  title: string;
+  description: string;
+  type: ResourceType;
+  content: string;
+  cover_url?: string | null;
+  duration?: number | null;
+  mood_tags: MoodTag[];
+  suitable_mood_level_min: number;
+  suitable_mood_level_max: number;
+  assessment_categories: AssessmentCategory[];
+  created_at: string;
+}
+
+export interface ResourceRecommendResult {
+  resources: Resource[];
+  is_low_mood: boolean;
+  avg_mood_level: number;
+  dominant_tags: MoodTag[];
+  assessment_results: Array<{
+    assessment_id: number;
+    result_level: string;
+    score: number;
+  }>;
 }
 

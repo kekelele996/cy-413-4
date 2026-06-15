@@ -1,6 +1,6 @@
 import { createBrowserRouter, NavLink, Navigate, Outlet } from 'react-router-dom';
 import { Button, Select } from 'antd';
-import { Flower2, NotebookPen, UserRound, Waves, ClipboardCheck } from 'lucide-react';
+import { BookOpen, Flower2, NotebookPen, UserRound, Waves, ClipboardCheck } from 'lucide-react';
 import { GlobalErrorBoundary } from '../components/common/GlobalErrorBoundary';
 import { THEME_OPTIONS, type ThemeName } from '../constants/themes';
 import { useTheme } from '../hooks/useTheme';
@@ -9,6 +9,8 @@ import { Dashboard } from '../pages/Dashboard';
 import { Journals } from '../pages/Journals';
 import { Moods } from '../pages/Moods';
 import { Profile } from '../pages/Profile';
+import { Resources } from '../pages/Resources';
+import { ResourceDetail } from '../pages/ResourceDetail';
 import { AuthGuard } from './guards';
 
 function Shell() {
@@ -30,6 +32,7 @@ function Shell() {
             <NavLink to="/dashboard"><Waves size={15} /> 心情花园</NavLink>
             <NavLink to="/moods">情绪记录</NavLink>
             <NavLink to="/assessments"><ClipboardCheck size={15} /> 心理测评</NavLink>
+            <NavLink to="/resources"><BookOpen size={15} /> 资源库</NavLink>
             <NavLink to="/journals"><NotebookPen size={15} /> 日记本</NavLink>
             <NavLink to="/profile"><UserRound size={15} /> 个人中心</NavLink>
           </nav>
@@ -58,6 +61,8 @@ export const router = createBrowserRouter([
           { path: 'dashboard', element: <Dashboard /> },
           { path: 'moods', element: <Moods /> },
           { path: 'assessments', element: <Assessments /> },
+          { path: 'resources', element: <Resources /> },
+          { path: 'resources/:id', element: <ResourceDetail /> },
           { path: 'journals', element: <Journals /> },
           { path: 'profile', element: <Profile /> },
         ],
